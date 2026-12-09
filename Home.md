@@ -2,10 +2,10 @@
 
 **ScoutLens** is an open-source **Football Player Intelligence Platform** designed for transparent, evidence-first single-player scouting.
 
-Every metric in ScoutLens is tied directly to its competition, season, club stint, minutes played, and position peer cohort—running **100% offline out of the box** via curated La Liga fixtures, with optional SQLite-cached API-Football v3 ingestion when configured.
+Every metric in ScoutLens is tied directly to its competition, season, club stint, minutes played, and position peer cohort—running **100% offline out of the box** via curated La Liga fixtures, with cache-first API-Football v3 ingestion (SQLite WAL by default or optional PostgreSQL) and automatic stale-cache fallback.
 
-> **Current Release:** [`v0.3.0`](https://github.com/Atongers/ScoutLens/releases/tag/v0.3.0) (Phase 4 — Similarity & Role Archetype Clustering)  
-> **Active Milestone:** [`v0.4.0`](https://github.com/Atongers/ScoutLens/milestone/4) (Phase 5 — Engineering & Reliability, 7 open `help wanted` issues)
+> **Current Release:** [`v0.4.0`](https://github.com/Atongers/ScoutLens/releases/tag/v0.4.0) (Phase 5 — Engineering & Reliability)  
+> **Next Planned Milestone:** `v0.5.0` (Phase 6 — AI Scouting Assistant)
 
 ---
 
@@ -15,7 +15,7 @@ Every metric in ScoutLens is tied directly to its competition, season, club stin
 2. **Evidence-First & Transparent** — All per-90 values, mid-rank percentiles, Hidden Gem components, and ML similarity scores expose coverage, sample tiers, and explicit caveats.
 3. **Clean-Room Analytics** — Core per-90 normalization, peer percentiles, validation, and Hidden Gem scoring are implemented in-repo using pure Python, Pandas, and NumPy (`mplsoccer` is strictly for rendering charts).
 4. **Strict `0` vs `None` Semantics** — Observed zeros (`0` / `0.0`) are preserved as `0`; unreported stats stay `None` (rendered as `—` in the UI) and never distort peer denominators.
-5. **Offline-First & Quota-Safe** — Runs without an API key using `SCOUTLENS_DATA_MODE=fixture` and persists raw API-Football snapshots + normalized player-season stints in SQLite at `(player_id, team_id, league_id, season)` grain.
+5. **Offline-First & Production-Hardened** — Runs without an API key using `SCOUTLENS_DATA_MODE=fixture`, persists raw snapshots & `(player_id, team_id, league_id, season)` stints in SQLite WAL (or optional PostgreSQL), and enforces secret-redacting logging, `X-Request-ID` tracing, and sliding-window rate limits.
 
 ---
 
@@ -23,29 +23,33 @@ Every metric in ScoutLens is tied directly to its competition, season, club stin
 
 | Page | Purpose |
 | :--- | :--- |
-| [[Current Status\|Current-Status]] | Snapshot of shipped `v0.3.0` capabilities, active API endpoints, open `v0.4.0` issues (`#30`–`#36`), and known limitations |
+| [[Current Status\|Current-Status]] | Snapshot of shipped `v0.4.0` capabilities, active API endpoints, completed Milestone `#4` (`#30`–`#36`), and known scope limits |
 | [[Roadmap]] | Phases 0–7 development plan, release mapping (`v0.1.0` through `v0.5.0+`), and explicit non-goals |
-| [[Documentation Hub\|Documentation-Hub]] | Categorized index of canonical technical docs, methodology, model card, architecture, and governance files on `main` |
-| [[Contributing & Workflow\|Contributing-and-Workflow]] | Contributor guide: claiming `help wanted` issues, offline test commands, clean-room guardrails, and PR rules on `main` |
+| [[Documentation Hub\|Documentation-Hub]] | Categorized index of canonical technical docs, methodology, model card, architecture, deployment guide, and governance files on `main` |
+| [[Contributing & Workflow\|Contributing-and-Workflow]] | Contributor guide: claiming issues, offline test & CI commands, clean-room guardrails, and PR rules on `main` |
 
 ---
 
 ## 2-Minute Offline Quickstart
 
-No API key is required to run ScoutLens locally. See the full instructions in [`README.md`](https://github.com/Atongers/ScoutLens/blob/main/README.md#quick-start):
+No API key is required to run ScoutLens locally. See [`README.md`](https://github.com/Atongers/ScoutLens/blob/main/README.md#quick-start) or [`docs/deployment.md`](https://github.com/Atongers/ScoutLens/blob/main/docs/deployment.md) for Docker Compose & production setup:
 
 ```powershell
-# 1. Start FastAPI backend (offline fixture mode works automatically without API_KEY)
+# Option A: Docker Compose (offline fixture mode on :8080 frontend / :8000 API)
+Copy-Item .env.example .env
+docker compose up --build -d
+
+# Option B: Local Python + Vite
 cd backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 uvicorn app.main:app --reload --port 8000
 
-# 2. In a second terminal, start React + Vite frontend
+# In a second terminal:
 cd frontend
 npm install
 npm run dev
 ```
 
-Open **`http://localhost:5173`** for the UI or **`http://localhost:8000/docs`** for interactive OpenAPI docs.
+Open **`http://localhost:8080`** (Docker) or **`http://localhost:5173`** (Vite dev), or **`http://localhost:8000/docs`** for OpenAPI docs.

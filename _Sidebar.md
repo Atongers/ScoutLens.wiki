@@ -11,8 +11,8 @@
 ### Quick Links
 
 - [Repository](https://github.com/Atongers/ScoutLens)
-- [Latest Release (`v0.3.0`)](https://github.com/Atongers/ScoutLens/releases/tag/v0.3.0)
-- [`v0.4.0` Milestone (`#4`)](https://github.com/Atongers/ScoutLens/milestone/4)
-- [Open `help wanted` Issues](https://github.com/Atongers/ScoutLens/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+- [Latest Release (`v0.4.0`)](https://github.com/Atongers/ScoutLens/releases/tag/v0.4.0)
+- [Deployment Guide](https://github.com/Atongers/ScoutLens/blob/main/docs/deployment.md)
+- [Open Issues](https://github.com/Atongers/ScoutLens/issues)
 - [Changelog](https://github.com/Atongers/ScoutLens/blob/main/CHANGELOG.md)
 - [Security Policy](https://github.com/Atongers/ScoutLens/blob/main/SECURITY.md)

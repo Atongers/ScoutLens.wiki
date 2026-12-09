@@ -6,28 +6,28 @@ ScoutLens follows a progressive complexity roadmap—building validated data pip
 
 ## Phase Overview (Phases 0–7)
 
-| Phase | Focus | Target Release | Status | Summary |
+| Phase | Focus | Release | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 0** | Discovery & Concept | `v0.1.0` | Completed | Competition scope (`La Liga`), position groups, data dictionary, API-Football endpoint mapping |
 | **Phase 1** | Data MVP | `v0.1.0` | Completed | `ApiFootballClient` + `LocalFixtureProvider`, raw JSON snapshots, SQLite `(player_id, team_id, league_id, season)` storage, validation |
 | **Phase 2** | Analytics MVP & UI | `v0.1.0` / `v0.1.1` | Completed | Per-90 math, mid-rank peer percentiles, sample-size guardrails, 4 `mplsoccer` charts, React dashboard, core technical docs |
 | **Phase 3** | Scouting Logic | `v0.2.0` | Completed | Transparent rule-based Hidden Gem Score v0.1 (`v0.1-no-market`), weight sensitivity checks, UI panel |
 | **Phase 4** | ML Exploration | `v0.3.0` | Completed | `scikit-learn` scaling pipeline, Cosine/KNN peer similarity, K-Means role archetypes + PCA 2D projection, Model Card |
-| **Phase 5** | Engineering & Reliability | `v0.4.0` | **In Progress** | GitHub Actions CI, structured logging & `/api/health` observability, rate limiting, retry/TTL/stale fallback, Storage abstraction + optional PostgreSQL, Docker/Compose, deployment guide |
+| **Phase 5** | Engineering & Reliability | `v0.4.0` | Completed | GitHub Actions CI, structured logging & `/api/health` observability, rate limiting, retry/TTL/stale fallback, Storage abstraction + optional PostgreSQL, Docker/Compose, deployment guide |
 | **Phase 6** | AI Scouting Assistant | `v0.5.0` *(planned)* | Planned | Structured-input LLM narrative layer with internal provenance/citations and strict anti-hallucination guardrails (no fabricated numbers) |
 | **Phase 7** | Evaluation & Portfolio | Continuous | Ongoing | Usability & face-validity reviews, regression suites, benchmark reports, and documentation upkeep across every release |
 
 ---
 
-## Active Focus: `v0.4.0` (Phase 5 — Engineering & Reliability)
+## Shipped Milestone: `v0.4.0` (Phase 5 — Engineering & Reliability)
 
-Tracked under [Milestone `#4`](https://github.com/Atongers/ScoutLens/milestone/4):
+Completed and closed under [Milestone `#4`](https://github.com/Atongers/ScoutLens/milestone/4) (`#30`–`#36`):
 
-1. **Automated CI & Linting** ([#30](https://github.com/Atongers/ScoutLens/issues/30)) — Offline `pytest` (unit, integration, E2E), `ruff`, `tsc --noEmit`, and Vite production build in GitHub Actions.
-2. **Observability & Tracing** ([#31](https://github.com/Atongers/ScoutLens/issues/31)) — Structured JSON logs with secret redaction, `X-Request-ID` tracing, dynamic app version, and cache/freshness telemetry on `/api/health`.
+1. **Automated CI & Linting** ([#30](https://github.com/Atongers/ScoutLens/issues/30)) — Offline `pytest` (backend & E2E), `ruff`, `tsc --noEmit`, and Vite production build in GitHub Actions.
+2. **Observability & Tracing** ([#31](https://github.com/Atongers/ScoutLens/issues/31)) — Structured JSON/text logs with secret redaction, `X-Request-ID` tracing, dynamic app version (`0.4.0`), and cache/freshness telemetry on `/api/health`.
 3. **Public API Hardening** ([#32](https://github.com/Atongers/ScoutLens/issues/32)) — Configurable per-IP rate limiting (`429` + `Retry-After`) and baseline security headers.
-4. **Ingestion Resilience** ([#33](https://github.com/Atongers/ScoutLens/issues/33)) — Bounded exponential backoff + jitter retries, season-aware cache TTLs, and stale SQLite fallback when upstream APIs are unavailable.
-5. **Storage Abstraction** ([#34](https://github.com/Atongers/ScoutLens/issues/34)) — `CacheRepositoryProtocol` keeping SQLite as zero-config default while adding an optional `PostgreSQL` backend (`[postgres]` extra).
+4. **Ingestion Resilience** ([#33](https://github.com/Atongers/ScoutLens/issues/33)) — Bounded exponential backoff + jitter retries, season-aware cache TTLs, and stale-cache fallback (`reliability.is_stale`).
+5. **Storage Abstraction** ([#34](https://github.com/Atongers/ScoutLens/issues/34)) — `CacheRepositoryProtocol` keeping SQLite WAL as zero-config default while adding an optional `PostgreSQL` backend (`[postgres]` extra).
 6. **Containerization** ([#35](https://github.com/Atongers/ScoutLens/issues/35)) — Non-root `backend/Dockerfile`, Nginx `frontend/Dockerfile`, and `docker-compose.yml` defaulting to offline `fixture` mode with an optional `postgres` profile.
 7. **Reliability E2E & Deployment Docs** ([#36](https://github.com/Atongers/ScoutLens/issues/36)) — `tests/e2e/test_v040_reliability.py`, `docs/deployment.md`, and synchronized repository docs.
 
@@ -35,7 +35,7 @@ Tracked under [Milestone `#4`](https://github.com/Atongers/ScoutLens/milestone/4
 
 ## Next Planned Milestone: `v0.5.0` (Phase 6 — AI Narrative Layer)
 
-Once Phase 5 reliability and CI gates are in place:
+With Phase 5 reliability and CI gates in place:
 - Introduce an optional LLM-powered scouting summary endpoint strictly grounded in computed JSON analytics (`per_90`, `percentiles`, `hidden_gem`, `similar`, `cluster`).
 - Require structured input/output schemas, explicit provenance citations, and zero fabricated metrics (invoked on-demand only to preserve low runtime cost).
 
