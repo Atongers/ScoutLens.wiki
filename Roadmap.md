@@ -13,9 +13,21 @@ ScoutLens follows a progressive complexity roadmap—building validated data pip
 | **Phase 2** | Analytics MVP & UI | `v0.1.0` / `v0.1.1` | Completed | Per-90 math, mid-rank peer percentiles, sample-size guardrails, 4 `mplsoccer` charts, React dashboard, core technical docs |
 | **Phase 3** | Scouting Logic | `v0.2.0` | Completed | Transparent rule-based Hidden Gem Score v0.1 (`v0.1-no-market`), weight sensitivity checks, UI panel |
 | **Phase 4** | ML Exploration | `v0.3.0` | Completed | `scikit-learn` scaling pipeline, Cosine/KNN peer similarity, K-Means role archetypes + PCA 2D projection, Model Card |
-| **Phase 5** | Engineering & Reliability | `v0.4.0` | Completed | GitHub Actions CI, structured logging & `/api/health` observability, rate limiting, retry/TTL/stale fallback, Storage abstraction + optional PostgreSQL, Docker/Compose, deployment guide |
+| **Phase 5** | Engineering & Reliability | `v0.4.0` / `v0.4.1` | Completed | GitHub Actions CI, structured logging & `/api/health` observability, rate limiting, retry/TTL/stale fallback, Storage abstraction + optional PostgreSQL, Docker/Compose, plus optional `soccerdata` ingestion, CLI fixture sync & optional `xG`/`npxG`/`xA` (`v0.4.1`) |
 | **Phase 6** | AI Scouting Assistant | `v0.5.0` *(planned)* | Planned | Structured-input LLM narrative layer with internal provenance/citations and strict anti-hallucination guardrails (no fabricated numbers) |
 | **Phase 7** | Evaluation & Portfolio | Continuous | Ongoing | Usability & face-validity reviews, regression suites, benchmark reports, and documentation upkeep across every release |
+
+---
+
+## Shipped Milestone: `v0.4.1` (Optional `soccerdata` Ingestion, `xG`/`npxG`/`xA` & Docker Hardening)
+
+Completed and closed under [Milestone `#5`](https://github.com/Atongers/ScoutLens/milestone/5) (`#46`–`#50`, plus fixture audit `#45` and Docker hardening `#56`):
+
+1. **Optional `[soccerdata]` Extra & Provider Scaffold** ([#46](https://github.com/Atongers/ScoutLens/issues/46)) — Optional `soccerdata>=1.8.0` dependency group, `SCOUTLENS_DATA_MODE=soccerdata` & `SCOUTLENS_SOCCERDATA_*` config, lazy `OptionalDependencyError` error handling, and `SoccerDataProvider`.
+2. **FBref & Understat Adapter Mapper** ([#47](https://github.com/Atongers/ScoutLens/issues/47)) — Pure-Python/Pandas mapper across 7 FBref tables + Understat `None`-only supplement/fallback, deterministic 32-bit cross-season IDs, transfer grain preservation, and `0` vs `None` integrity.
+3. **Cache-First TTL & Stale Fallback Wiring** ([#48](https://github.com/Atongers/ScoutLens/issues/48)) — Lazy demand-driven caching, differentiated season TTLs, Cloudflare stale-cache fallback, HTTP `503` missing-extra responses, and idempotent `raw_snapshots` `CHECK` constraint migrations.
+4. **Offline CLI Fixture Sync & Hermetic Tests** ([#49](https://github.com/Atongers/ScoutLens/issues/49)) — `python -m app.ingestion.sync_fixtures` with validation gate, offline E2E verification (`tests/e2e/test_v041_soccerdata.py`), and updated docs.
+5. **Non-Breaking Expected Metrics (`xG`, `npxG`, `xA`)** ([#50](https://github.com/Atongers/ScoutLens/issues/50)) — Nullable schema columns with idempotent `ALTER TABLE` upgrades, clean-room per-90 rates & peer percentiles (`in_wheel=False`), and UI field labels without penalizing API-Football completeness.
 
 ---
 

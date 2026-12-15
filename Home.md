@@ -2,9 +2,9 @@
 
 **ScoutLens** is an open-source **Football Player Intelligence Platform** designed for transparent, evidence-first single-player scouting.
 
-Every metric in ScoutLens is tied directly to its competition, season, club stint, minutes played, and position peer cohort—running **100% offline out of the box** via curated La Liga fixtures, with cache-first API-Football v3 ingestion (SQLite WAL by default or optional PostgreSQL) and automatic stale-cache fallback.
+Every metric in ScoutLens is tied directly to its competition, season, club stint, minutes played, and position peer cohort—running **100% offline out of the box** via curated La Liga fixtures, with cache-first API-Football v3 ingestion (SQLite WAL by default or optional PostgreSQL), optional keyless `soccerdata` (`FBref` + `Understat`) ingestion, and automatic stale-cache fallback.
 
-> **Current Release:** [`v0.4.0`](https://github.com/Atongers/ScoutLens/releases/tag/v0.4.0) (Phase 5 — Engineering & Reliability)  
+> **Current Release:** [`v0.4.1`](https://github.com/Atongers/ScoutLens/releases/tag/v0.4.1) (Optional `soccerdata` Ingestion, xG/npxG/xA & Docker Hardening)  
 > **Next Planned Milestone:** `v0.5.0` (Phase 6 — AI Scouting Assistant)
 
 ---
@@ -23,7 +23,7 @@ Every metric in ScoutLens is tied directly to its competition, season, club stin
 
 | Page | Purpose |
 | :--- | :--- |
-| [[Current Status\|Current-Status]] | Snapshot of shipped `v0.4.0` capabilities, active API endpoints, completed Milestone `#4` (`#30`–`#36`), and known scope limits |
+| [[Current Status\|Current-Status]] | Snapshot of shipped `v0.4.1` capabilities, active API endpoints, completed Milestone `#5` (`#46`–`#50`), and known scope limits |
 | [[Roadmap]] | Phases 0–7 development plan, release mapping (`v0.1.0` through `v0.5.0+`), and explicit non-goals |
 | [[Documentation Hub\|Documentation-Hub]] | Categorized index of canonical technical docs, methodology, model card, architecture, deployment guide, and governance files on `main` |
 | [[Contributing & Workflow\|Contributing-and-Workflow]] | Contributor guide: claiming issues, offline test & CI commands, clean-room guardrails, and PR rules on `main` |
